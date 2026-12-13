@@ -1,0 +1,14 @@
+{
+    "display_name": "Local Shell",
+    "loading_order": 28,
+    "requires": [],
+    "optional": [],
+    "dependencies": [],
+    "js": "index.js",
+    "css": "style.css",
+    "author": "zhenyapav",
+    "version": "1.0.0",
+    "auto_update": false,
+    "homepage": "https://github.com/ZhenyaPav/SillyTavern-Extension-LocalShell",
+    "generate_interceptor": "localShellGenerateInterceptor"
+}

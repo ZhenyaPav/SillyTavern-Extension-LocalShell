@@ -1,0 +1,24 @@
+.local-shell-settings .local-shell-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 6px 0;
+}
+
+.local-shell-settings .local-shell-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.local-shell-settings .local-shell-status {
+    margin-top: 8px;
+    padding: 6px 8px;
+    border-radius: 4px;
+    background: var(--black30a);
+    font-size: 0.85em;
+    line-height: 1.4;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
