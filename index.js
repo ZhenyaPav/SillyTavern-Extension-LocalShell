@@ -116,8 +116,7 @@ function registerShellTool() {
         description:
             'Run a bash command inside your sandboxed Linux environment (bubblewrap). ' +
             'Your persistent home directory is /home/<char> ($HOME). ' +
-            'In group chats, a shared group workspace may also be mounted at /shared. ' +
-            'Shared skills (if any) are in /skills and personal skills in $HOME/skills.',
+            'In group chats, a shared group workspace may also be mounted at /shared.',
         parameters: {
             type: 'object',
             properties: {
@@ -235,11 +234,11 @@ async function localShellGenerateInterceptor(coreChat, _contextSize, _abort, typ
                 const { skills } = await resp.json();
                 if (Array.isArray(skills) && skills.length > 0) {
                     const lines = skills.map((s) =>
-                        `- ${s.name} (${s.path})${s.description ? `: ${s.description}` : ''}`,
+                        `- ${s.name} (\`cat ${s.path}\`)${s.description ? `: ${s.description}` : ''}`,
                     );
                     const block =
                         '<available_skills>\n' +
-                        'When a task matches a skill below, read its SKILL.md via run_shell (e.g. `cat <path>`) before proceeding.\n' +
+                        'Before replying, check if the user\'s message or task matches any skill below. If it does, run its `cat` command via run_shell and follow it first.\n' +
                         lines.join('\n') +
                         '\n</available_skills>';
                     context.setExtensionPrompt(
